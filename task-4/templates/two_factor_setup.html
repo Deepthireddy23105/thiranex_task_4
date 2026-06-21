@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Two-factor setup</h2>
+  <p class="muted">Add this secret to your authenticator app, then use the generated 6-digit code when you log in.</p>
+
+  <p><strong>User:</strong> {{ username }}</p>
+  <p><strong>Secret:</strong></p>
+  <div class="mono">{{ secret }}</div>
+
+  <p><strong>Provisioning URI:</strong></p>
+  <div class="mono">{{ provisioning_uri }}</div>
+
+  <p><strong>Current test code:</strong></p>
+  <div class="mono">{{ current_code }}</div>
+</div>
+{% endblock %}

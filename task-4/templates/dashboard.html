@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Dashboard</h2>
+  <p class="muted">You are authenticated with a server-side session.</p>
+
+  <div class="grid two-col">
+    <div>
+      <h3>Account</h3>
+      <ul class="list">
+        <li>Username: {{ user['username'] }}</li>
+        <li>2FA enabled: {{ 'Yes' if user['two_factor_enabled'] else 'No' }}</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Security notes</h3>
+      <ul class="list">
+        <li>Passwords are stored with bcrypt hashes, not plain text.</li>
+        <li>Database queries are parameterized to avoid SQL injection.</li>
+        <li>Session cookies are HTTP-only and use SameSite protection.</li>
+      </ul>
+    </div>
+  </div>
+
+  {% if user['two_factor_enabled'] %}
+    <p><a class="btn btn-ghost" href="{{ url_for('two_factor_setup') }}">View 2FA setup info</a></p>
+  {% endif %}
+</div>
+{% endblock %}

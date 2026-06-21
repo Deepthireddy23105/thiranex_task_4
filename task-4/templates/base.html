@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or 'Secure Login System' }}</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --ink: #15202b;
+      --muted: #617085;
+      --accent: #1358d1;
+      --accent-strong: #0f4ab3;
+      --success: #1b7f4d;
+      --error: #b42318;
+      --border: #dbe3ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(19, 88, 209, 0.12), transparent 32%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin: 8px 0 0; color: var(--muted); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(21, 32, 43, 0.08);
+    }
+    .grid { display: grid; gap: 16px; }
+    .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    label { display: block; font-weight: 600; margin-bottom: 8px; }
+    input[type="text"], input[type="password"], input[type="email"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #fff;
+    }
+    input:focus { outline: 2px solid rgba(19, 88, 209, 0.18); border-color: var(--accent); }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn, a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-strong); }
+    .btn-ghost { background: #eef4ff; color: var(--accent-strong); }
+    .muted { color: var(--muted); }
+    .flash {
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .flash.success { background: #ecf8f1; color: var(--success); border-color: #c9ebd8; }
+    .flash.error { background: #fff0ee; color: var(--error); border-color: #ffd1cc; }
+    .list { margin: 0; padding-left: 18px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: var(--accent-strong);
+      padding: 6px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .mono {
+      font-family: Consolas, Menlo, monospace;
+      background: #f6f8fb;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      word-break: break-all;
+    }
+    .footer { margin-top: 24px; color: var(--muted); font-size: 0.95rem; }
+    @media (max-width: 760px) {
+      .hero, .two-col { grid-template-columns: 1fr; flex-direction: column; align-items: flex-start; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="hero">
+      <div>
+        <h1>Secure Login System</h1>
+        <p>Hashed passwords, validation, sessions, logout, and optional 2FA.</p>
+      </div>
+      <div class="row">
+        {% if logged_in_user %}
+          <span class="badge">Signed in as {{ logged_in_user['username'] }}</span>
+          <a class="btn btn-ghost" href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a class="btn btn-ghost" href="{{ url_for('login') }}">Login</a>
+          <a class="btn btn-primary" href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <div class="footer">
+      Parameterized SQL queries, bcrypt password hashing, secure cookie settings, and TOTP-based 2FA.
+    </div>
+  </div>
+</body>
+</html>

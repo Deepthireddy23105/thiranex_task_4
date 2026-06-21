@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Login</h2>
+  <form method="post">
+    <div class="grid two-col">
+      <div>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+    </div>
+    <div style="margin-top: 16px;">
+      <button class="btn btn-primary" type="submit">Login</button>
+      <a class="btn btn-ghost" href="{{ url_for('register') }}">Create account</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Verify 2FA</h2>
+  <p class="muted">Enter the 6-digit code from your authenticator app for {{ username }}.</p>
+
+  <form method="post">
+    <div style="max-width: 320px;">
+      <label for="token">2FA code</label>
+      <input id="token" name="token" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+    </div>
+    <div style="margin-top: 16px;">
+      <button class="btn btn-primary" type="submit">Verify</button>
+      <a class="btn btn-ghost" href="{{ url_for('login') }}">Back to login</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Create account</h2>
+  <form method="post">
+    <div class="grid two-col">
+      <div>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required>
+      </div>
+    </div>
+
+    <div style="margin: 16px 0;">
+      <label class="row" style="font-weight: 600; margin-bottom: 0;">
+        <input type="checkbox" name="enable_2fa">
+        Enable optional 2FA during setup
+      </label>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Register</button>
+  </form>
+</div>
+{% endblock %}
